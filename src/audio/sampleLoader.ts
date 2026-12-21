@@ -60,7 +60,8 @@ class ElectricGuitarSampleLoader {
 
     const promise = (async () => {
       try {
-        const res = await fetch(`/samples/eg-${zoneMidi}.mp3`);
+        const base = (import.meta.env.BASE_URL || './').replace(/\/?$/, '/');
+        const res = await fetch(`${base}samples/eg-${zoneMidi}.mp3`);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const arrayBuf = await res.arrayBuffer();
         const audioBuf = await ctx.decodeAudioData(arrayBuf);
