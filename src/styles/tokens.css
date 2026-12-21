@@ -1,0 +1,95 @@
+:root {
+  /* Dark Studio / DAW Surface Palette (PRD §8.1) */
+  --fl-bg: #0B0F17;
+  --fl-surface: #131A26;
+  --fl-elevated: #1C2536;
+  --fl-border: rgba(148, 163, 184, 0.16);
+  --fl-border-strong: rgba(148, 163, 184, 0.28);
+
+  /* Fretboard Hardware Palette */
+  --fl-wood-dark: #181412;
+  --fl-wood-mid: #231C18;
+  --fl-fret-wire: #94A3B8;
+  --fl-inlay: #CBD5E1;
+
+  /* Text Hierarchy */
+  --fl-text-primary: #F8FAFC;
+  --fl-text-secondary: #94A3B8;
+  --fl-text-muted: #64748B;
+
+  /* High-Contrast Semantic Interval Color Tokens (PRD §8.2) */
+  --fl-role-root: #F43F5E;
+  --fl-role-third: #38BDF8;
+  --fl-role-fifth: #10B981;
+  --fl-role-seventh: #A855F7;
+  --fl-role-characteristic: #F59E0B;
+  --fl-role-scale: #475569;
+  --fl-role-spotlight: #22D3EE;
+  --fl-role-detected: #34D399;
+}
+
+@keyframes fl-pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  70% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+}
+
+.fl-pulse-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: fl-pulse-ring 1.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Custom sleek DAW scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0B0F17;
+}
+::-webkit-scrollbar-thumb {
+  background: #273449;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3B4E6B;
+}
+
+/* DAW-style range slider */
+input[type='range'].fl-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: #263347;
+  outline: none;
+}
+input[type='range'].fl-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  border-radius: 999px;
+  background: #38BDF8;
+  border: 2px solid #0B0F17;
+  cursor: pointer;
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.5);
+}
+input[type='range'].fl-slider::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border-radius: 999px;
+  background: #38BDF8;
+  border: 2px solid #0B0F17;
+  cursor: pointer;
+}
